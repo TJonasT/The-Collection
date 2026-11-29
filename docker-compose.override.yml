@@ -1,0 +1,6 @@
+# Local only: `docker compose` (and `make up`) loads this file automatically.
+# Coolify runs with `-f docker-compose.yml`, so it never publishes a host port.
+services:
+  app:
+    ports:
+      - "${APP_PORT:-8080}:3000"
