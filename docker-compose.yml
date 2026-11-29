@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+    environment:
+      DATABASE_PATH: /app/data/leo.sqlite
+      NODE_ENV: production
+    ports:
+      - "${APP_PORT:-8080}:3000"
+    volumes:
+      - app_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  app_data:
